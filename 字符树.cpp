@@ -1,0 +1,18 @@
+﻿#include <bits/stdc++.h>
+using namespace std;
+int main()
+{
+	int T;
+	while (cin >> T)
+	{
+		for (int i = 1; i <= T; i++)
+		{
+			for (int j = 0; j < i; j++)
+			{
+				cout << (char)('A' + i - 1);
+			}
+			cout << endl;
+		}
+	}
+	return 0;
+}

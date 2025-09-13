@@ -1,0 +1,10 @@
+#define Black 2
+#define Grey 1
+#define White 0
+#define INFINTY INT_MAX
+#define MAX_VERTEX 20//最大顶点数量
+#define INF 10000000
+using namespace std;
+typedef int InfoType;
+typedef int VRType;
+typedef int Vextype;

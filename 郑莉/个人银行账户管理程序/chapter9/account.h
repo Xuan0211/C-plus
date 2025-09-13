@@ -1,0 +1,81 @@
+﻿#ifndef __ACCOUNT_H__
+#define __ACCOUNT_H__
+// 可以避免被重复定义
+
+#include "date.h"
+#include "accumulator.h"
+#include <string>
+class Account{
+	private:
+		std::string id;
+		double balance;
+		static double total;
+	protected:
+		Account(const Date& date, const std::string& id);
+		void record(const Date& date, double amount, const std::string& desc);
+		void error(const std::string& msg) const;
+	public:
+		std::string getId() const{return id;};
+		double getBalance() const{return balance;};
+		static double getTotal(){return total;};
+
+		virtual void deposit(const Date& date, double amount, const std::string& desc)=0;//存钱
+		virtual void withdraw(const Date& date, double amount, const std::string& desc)=0;//取钱
+		virtual void settle(const Date& date)=0;//结算利息
+		virtual void show()const;
+};
+
+
+class SavingsAccount:public Account{
+	private:
+		double rate;
+		Accumulator acc;
+	public:
+		SavingsAccount(const Date& date, const std::string& id, double rate);
+
+		double getRate()const{return rate;};
+
+		void deposit(const Date& date, double amount, const std::string& desc);//存钱
+		void withdraw(const Date& date, double amount, const std::string& desc);//取钱
+		void settle(const Date& date);//结算利息
+};
+
+class CreditAccount:public Account{
+	private:
+		double credit;//信用额度
+		double rate;// 日利率
+		double fee;//年费
+		Accumulator acc;
+
+		double getDebt()const{//获得欠款额
+			if(getBalance()<0){
+				return -getBalance();
+			}
+			else{
+				return 0;
+			}
+		};
+	public:
+		CreditAccount(const Date& date, const std::string& id, double credit, double rate, double fee);
+
+		double getRate()const{return rate;};
+		double getCredit()const{return credit;};
+		double getFee()const{return fee;};
+		double getAvailableCredit()const{
+			if(getBalance()<0){
+				return credit + getBalance();
+			}
+			else{
+				return credit;
+			}
+		};
+
+		void deposit(const Date& date, double amount, const std::string& desc);//存钱
+		void withdraw(const Date& date, double amount, const std::string& desc);//取钱
+		void settle(const Date& date);//结算利息
+
+		void show()const;
+
+
+};
+#endif
